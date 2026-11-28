@@ -4,7 +4,7 @@
 
 **Pergunta:** quanto uma PME pode economizar na nuvem ao trocar o provisionamento fixo, dimensionado para o pico, pelo autoscaling, mantendo o nível de serviço?
 
-Detalhes de como fazer cada etapa: `PASSO_A_PASSO.md`.
+**Guia principal (o que fazer, em ordem): `PASSO_A_PASSO.md`.** Este arquivo é só a visão geral.
 
 Legenda: ✅ feito · 🔄 em andamento · ⬜ a fazer
 

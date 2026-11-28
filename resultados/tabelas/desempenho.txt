@@ -1,0 +1,22 @@
+ANÁLISE DE DESEMPENHO (performance analysis)
+
+Métricas de publicação
+  total de publicações ............................ 10132
+  número de autores distintos ..................... 22877
+  publicações com um único autor .................. 411 (4.1%)
+  publicações em coautoria ........................ 9721 (95.9%)
+  anos em atividade ............................... 22 (2002–2027)
+  publicações por ano ............................. ver producao_por_ano.csv (pico: 2025, 813 docs)
+
+Métricas de citação
+  total de citações (Times Cited WoS) ............. 192407
+  média de citações por publicação ................ 18.99
+
+Índices de publicação e citação
+  média de autores por publicação (colaboração) ... 3.92
+  publicações citadas ao menos uma vez ............ 8162 (80.6%)
+  h-index do conjunto ............................. 159
+
+Top 10 autores (documentos): Buyya, R (145); Wang, Y (63); Li, J (55); Liu, X (46); Yang, Y (42); Pan, L (38); Wu, C (37); Liu, SJ (36); Wang, C (35); Zhang, Y (35)
+Top 10 instituições (documentos): Univ Melbourne (173); Islamic Azad Univ (130); Tsinghua Univ (109); Beijing Univ Posts & Telecommun (102); Shanghai Jiao Tong Univ (101); Huazhong Univ Sci & Technol (100); Chinese Acad Sci (92); Natl Inst Technol (88); King Saud Univ (75); Nanyang Technol Univ (73)
+Top 5 mais citados: Pronk, S; Páll, S; Schulz, R; et al. (2013) 6725 cit. | Shi, WS; Cao, J; Zhang, Q; et al. (2016) 6011 cit. | Calheiros, RN; Ranjan, R; Beloglazov, A; et al. (2011) 3346 cit. | Beloglazov, A; Abawajy, J; Buyya, R (2012) 1893 cit. | Xu, X (2012) 1323 cit.

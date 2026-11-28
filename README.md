@@ -23,7 +23,7 @@ Este levantamento usou um assistente de IA (Claude, da Anthropic) como ferrament
 | Tema e pergunta | — | definição do tema (aprovado pela orientadora) e da pergunta |
 | Coleta na WoS | proposta e refinamento da string de busca; automação da exportação dos 21 lotes | acesso via CAPES; acompanhamento da coleta |
 | Junção dos arquivos | programa `merge_wos.c` | execução e conferência |
-| Bibliometria | `gerar_redes.py` e execução do VOSviewer (redes, mapas, tabelas) | conferência dos mapas e dos parâmetros |
+| Bibliometria | `gerar_redes.py`, `metricas_desempenho.py` e execução do VOSviewer (redes, mapas, tabelas) | conferência dos mapas e dos parâmetros |
 | Recorte e título | propostas de opções | escolha do recorte (autoscaling), do formato do trabalho e do título |
 | Triagem PRISMA | script da fase 1; pré-classificação dos 123 resumos pelos critérios R1–R4 | aprovação dos critérios; conferência de cada decisão (coluna *Conferido pelo autor* em `analise/triagem_resumos.csv`) |
 | Cálculo de custo | modelo e cálculo para a AWS (`calculo_custos.py`) | conferência das suposições; extensão para Azure e Google Cloud |
@@ -60,6 +60,7 @@ merge_wos.c                  programa em C que junta os lotes em um único arqui
 wos_completo.txt             base unificada (10.132 registros) — entrada do VOSviewer
 analise/gerar_redes.py       gera as redes (formato VOSviewer) e as tabelas descritivas
 analise/rodar_vosviewer.sh   roda layout + clustering no VOSviewer e exporta mapas e imagens
+analise/metricas_desempenho.py  análise de desempenho (citações, h-index, autores, instituições) e termos por cluster
 analise/triagem_prisma.py    triagem PRISMA automatizada + lista de leitura + fluxograma
 analise/triagem_resumos.csv  decisões da leitura dos resumos (editável)
 analise/calculo_custos.py    cálculo ilustrativo de custo (fixo × agendado × autoscaling)

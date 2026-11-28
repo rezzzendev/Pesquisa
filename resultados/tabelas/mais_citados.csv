@@ -1,0 +1,31 @@
+citacoes,ano,autores,titulo,fonte,doi
+6725,2013,"Pronk, S; Páll, S; Schulz, R; et al.",GROMACS 4.5: a high-throughput and highly parallel open source molecular simulation toolkit,BIOINFORMATICS,10.1093/bioinformatics/btt055
+6011,2016,"Shi, WS; Cao, J; Zhang, Q; et al.",Edge Computing: Vision and Challenges,IEEE INTERNET OF THINGS JOURNAL,10.1109/JIOT.2016.2579198
+3346,2011,"Calheiros, RN; Ranjan, R; Beloglazov, A; et al.",CloudSim: a toolkit for modeling and simulation of cloud computing environments and evaluation of resource provisioning algorithms,SOFTWARE-PRACTICE & EXPERIENCE,10.1002/spe.995
+1893,2012,"Beloglazov, A; Abawajy, J; Buyya, R",Energy-aware resource allocation heuristics for efficient management of data centers for Cloud computing,FUTURE GENERATION COMPUTER SYSTEMS-THE INTERNATIONAL JOURNAL OF ESCIENCE,10.1016/j.future.2011.04.017
+1323,2012,"Xu, X",From cloud computing to cloud manufacturing,ROBOTICS AND COMPUTER-INTEGRATED MANUFACTURING,10.1016/j.rcim.2011.07.002
+1128,2009,"Greenberg, A; Hamilton, JR; Jain, N; et al.",VL2: A Scalable and Flexible Data Center Network,ACM SIGCOMM COMPUTER COMMUNICATION REVIEW,10.1145/1594977.1592576
+1032,2020,"Sishodia, RP; Ray, RL; Singh, SK",Applications of Remote Sensing in Precision Agriculture: A Review,REMOTE SENSING,10.3390/rs12193136
+764,2020,"Li, E; Zeng, LK; Zhou, Z; et al.",Edge AI: On-Demand Accelerating Deep Neural Network Inference via Edge Computing,IEEE TRANSACTIONS ON WIRELESS COMMUNICATIONS,10.1109/TWC.2019.2946140
+651,2014,"Delimitrou, C; Kozyrakis, C",Quasar: Resource-Efficient and QoS-Aware Cluster Management,ACM SIGPLAN NOTICES,10.1145/2541940.2541941
+522,2013,"Abrishami, S; Naghibzadeh, M; Epema, DHJ",Deadline-constrained workflow scheduling algorithms for Infrastructure as a Service Clouds,FUTURE GENERATION COMPUTER SYSTEMS-THE INTERNATIONAL JOURNAL OF ESCIENCE,10.1016/j.future.2012.05.004
+522,2011,"Iosup, A; Ostermann, S; Yigitbasi, MN; et al.",Performance Analysis of Cloud Computing Services for Many-Tasks Scientific Computing,IEEE TRANSACTIONS ON PARALLEL AND DISTRIBUTED SYSTEMS,10.1109/TPDS.2011.66
+521,2010,"Pandey, S; Wu, LL; Guru, SM; et al.",A Particle Swarm Optimization-based Heuristic for Scheduling Workflow Applications in Cloud Computing Environments,2010 24TH IEEE INTERNATIONAL CONFERENCE ON ADVANCED INFORMATION NETWORKING AND APPLICATIONS (AINA),10.1109/AINA.2010.31
+513,2014,"Rodriguez, MA; Buyya, R",Deadline Based Resource Provisioning and Scheduling Algorithm for Scientific Workflows on Clouds,IEEE TRANSACTIONS ON CLOUD COMPUTING,10.1109/TCC.2014.2314655
+506,2010,"Buyya, R; Ranjan, R; Calheiros, RN",InterCloud: Utility-Oriented Federation of Cloud Computing Environments for Scaling of Application Services,"ALGORITHMS AND ARCHITECTURES FOR PARALLEL PROCESSING, PT 1, PROCEEDINGS",
+501,2018,"Wang, L; Li, MY; Zhang, YQ; et al.",Peeking Behind the Curtains of Serverless Platforms,PROCEEDINGS OF THE 2018 USENIX ANNUAL TECHNICAL CONFERENCE,
+490,2018,"Zhong, KP; Zhou, X; Huo, JH; et al.",Digital Signal Processing for Short-Reach Optical Communications: A Review of Current Technologies and Future Trends,JOURNAL OF LIGHTWAVE TECHNOLOGY,10.1109/JLT.2018.2793881
+480,2014,"Lorido-Botran, T; Miguel-Alonso, J; Lozano, JA",A Review of Auto-scaling Techniques for Elastic Applications in Cloud Environments,JOURNAL OF GRID COMPUTING,10.1007/s10723-014-9314-7
+464,2010,"Sultan, N",Cloud computing for education: A new dawn?,INTERNATIONAL JOURNAL OF INFORMATION MANAGEMENT,10.1016/j.ijinfomgt.2009.09.004
+460,2015,"Calheiros, RN; Masoumi, E; Ranjan, R; et al.",Workload Prediction Using ARIMA Model and Its Impact on Cloud Applications' QoS,IEEE TRANSACTIONS ON CLOUD COMPUTING,10.1109/TCC.2014.2350475
+459,2021,"Luo, QY; Hu, SH; Li, CL; et al.",Resource Scheduling in Edge Computing: A Survey,IEEE COMMUNICATIONS SURVEYS AND TUTORIALS,10.1109/COMST.2021.3106401
+451,2015,"Ali, M; Khan, SU; Vasilakos, AV",Security in cloud computing: Opportunities and challenges,INFORMATION SCIENCES,10.1016/j.ins.2015.01.025
+449,2018,"Ouyang, T; Zhou, Z; Chen, X",Follow Me at the Edge: Mobility-Aware Dynamic Service Placement for Mobile Edge Computing,IEEE JOURNAL ON SELECTED AREAS IN COMMUNICATIONS,10.1109/JSAC.2018.2869954
+438,2012,"Islam, S; Keung, J; Lee, K; et al.",Empirical prediction models for adaptive resource provisioning in the cloud,FUTURE GENERATION COMPUTER SYSTEMS-THE INTERNATIONAL JOURNAL OF ESCIENCE,10.1016/j.future.2011.05.027
+437,2018,"Sharma, PK; Chen, MY; Park, JH",A Software Defined Fog Node Based Distributed Blockchain Cloud Architecture for IoT,IEEE ACCESS,10.1109/ACCESS.2017.2757955
+423,2018,"Liu, LQ; Chang, Z; Guo, XJ; et al.",Multiobjective Optimization for Computation Offloading in Fog Computing,IEEE INTERNET OF THINGS JOURNAL,10.1109/JIOT.2017.2780236
+417,2023,"Talaat, FM; ZainEldin, H",An improved fire detection approach based on YOLO-v8 for smart cities,NEURAL COMPUTING & APPLICATIONS,10.1007/s00521-023-08809-1
+411,2012,"Chaisiri, S; Lee, BS; Niyato, D",Optimization of Resource Provisioning Cost in Cloud Computing,IEEE TRANSACTIONS ON SERVICES COMPUTING,10.1109/TSC.2011.7
+408,2020,"Luo, SQ; Chen, X; Wu, Q; et al.",HFEL: Joint Edge Association and Resource Allocation for Cost-Efficient Hierarchical Federated Edge Learning,IEEE TRANSACTIONS ON WIRELESS COMMUNICATIONS,10.1109/TWC.2020.3003744
+392,2013,"Gupta, P; Seetharaman, A; Raj, JR",The usage and adoption of cloud computing by small and medium businesses,INTERNATIONAL JOURNAL OF INFORMATION MANAGEMENT,10.1016/j.ijinfomgt.2013.07.001
+388,2014,"Manvi, SS; Shyam, GK",Resource management for Infrastructure as a Service (IaaS) in cloud computing: A survey,JOURNAL OF NETWORK AND COMPUTER APPLICATIONS,10.1016/j.jnca.2013.10.004

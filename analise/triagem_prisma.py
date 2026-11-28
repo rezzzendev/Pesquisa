@@ -34,6 +34,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.parse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -89,6 +90,27 @@ def valores_pct(frases):
             if 0 < v <= 100:
                 vals.append(v)
     return vals
+
+
+# 10 artigos de leitura prioritaria (trechos do titulo)
+PRIORIDADE_1 = ("lightweight heuristic for cost-efficient iaas", "cost-efficient container orchestration strategy",
+                "trace-driven scaling", "safety net", "burscale", "relational database-as-a-service",
+                "serverless databases", "optimizing cloud footprint", "autoflex", "fox: cost-awareness")
+
+
+def prioridade(d):
+    t = d["Titulo"].lower()
+    return 1 if any(k in t for k in PRIORIDADE_1) else 2
+
+
+def link(d):
+    if d["DOI"].strip():
+        return "https://doi.org/" + d["DOI"].strip()
+    return "https://scholar.google.com/scholar?q=" + urllib.parse.quote(d["Titulo"])
+
+
+def link_capes(d):
+    return "https://ez163.periodicos.capes.gov.br/login?url=" + link(d)
 
 
 def le_classificacao():
@@ -167,7 +189,7 @@ def main():
 
     resumos = [d for d in todos if d["Motivo"] == "pendente" or d["Motivo"] == "LER"
                or re.match(r"R\d", d["Motivo"])]
-    ler = sorted([d for d in todos if d["Motivo"] == "LER"], key=lambda d: -d["Pontuacao"])
+    ler = sorted([d for d in todos if d["Motivo"] == "LER"], key=lambda d: (prioridade(d), -d["Pontuacao"]))
     pend = [d for d in todos if d["Motivo"] == "pendente"]
 
     cols = ["UT", "DOI", "Ano", "Autores", "Titulo", "Fonte", "Citacoes", "Combina_com", "Empirico",
@@ -182,17 +204,49 @@ def main():
 
     grava("triagem_completa.csv", todos)
     grava("resumos_triados.csv", sorted(resumos, key=lambda d: -d["Pontuacao"]))
-    grava("leitura_final.csv", ler,
-          extra=("Por que ler (triagem)", "Incluir (S/N)", "Motivo exclusao (texto completo)", "Provedor",
-                 "Aplicacao/carga", "Tipo de autoscaling (reativo/preditivo/agendado)",
-                 "Linha de base (fixo/HPA/outro)", "Economia medida (%)", "Impacto no SLA/latencia",
-                 "Avaliacao (nuvem real/simulacao)", "Observacoes"),
-          pre=lambda d, e: d.get("Justificativa", "") if e == "Por que ler (triagem)" else "")
+    # leitura_final.csv: links primeiro e colunas de extracao preservadas entre execucoes
+    extracao = ("Incluir (S/N)", "Motivo exclusao (texto completo)", "Provedor",
+                "Aplicacao/carga", "Tipo de autoscaling (reativo/preditivo/agendado)",
+                "Linha de base (fixo/HPA/outro)", "Economia medida (%)", "Impacto no SLA/latencia",
+                "Avaliacao (nuvem real/simulacao)",
+                "QA1 objetivos claros (S/N)", "QA2 contexto descrito (S/N)", "QA3 metodo descrito (S/N)",
+                "QA4 experimento ou estudo de caso (S/N)", "QA5 resultados claros (S/N)",
+                "QA6 representa o contexto de PME/nuvem (S/N)", "QA7 tem valor para esta pesquisa (S/N)",
+                "Observacoes")
+    arq_leitura = os.path.join(pdir, "leitura_final.csv")
+    anteriores = {}
+    if os.path.exists(arq_leitura):
+        with open(arq_leitura, encoding="utf-8") as f:
+            anteriores = {r["UT"]: r for r in csv.DictReader(f)}
+    with open(arq_leitura, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["N", "Prioridade", "Titulo", "Ano", "Link (texto completo)", "Link (via CAPES)", "Por que ler (triagem)",
+                    *extracao, "Autores", "Fonte", "DOI", "UT", "Citacoes"])
+        for i, d in enumerate(ler, 1):
+            ant = anteriores.get(d["UT"], {})
+            w.writerow([i, prioridade(d), d["Titulo"], d["Ano"], link(d), link_capes(d), d.get("Justificativa", ""),
+                        *[ant.get(c, "") for c in extracao], d["Autores"], d["Fonte"], d["DOI"], d["UT"],
+                        d["Citacoes"]])
+
+    with open(os.path.join(pdir, "LEITURA.md"), "w", encoding="utf-8") as f:
+        f.write(f"# Artigos para leitura ({len(ler)})\n\n"
+                "Clique em **Abrir** para o texto completo. Se pedir login ou pagamento, use **CAPES** "
+                "(estando logado no Portal de Periódicos). Sem DOI, o link abre a busca do Google Scholar.\n\n"
+                "Anote a leitura em `leitura_final.csv` (mesma ordem/numeração).\n\n")
+        atual = None
+        for i, d in enumerate(ler, 1):
+            if prioridade(d) != atual:
+                atual = prioridade(d)
+                f.write("## Prioridade 1 (ler primeiro)\n\n" if atual == 1 else "## Prioridade 2\n\n")
+            f.write(f"{i}. **{d['Titulo']}** ({d['Ano']}). {d['Autores']}. *{d['Fonte'].title()}*.  \n"
+                    f"   [Abrir]({link(d)}) · [CAPES]({link_capes(d)})  \n"
+                    f"   Por que ler: {d.get('Justificativa', '')}\n\n")
 
     def grava_txt(nome, linhas):
         with open(os.path.join(pdir, nome), "w", encoding="utf-8") as f:
             for i, d in enumerate(linhas, 1):
                 f.write(f"[{i}] {d['Autores']} ({d['Ano']}). {d['Titulo']}. {d['Fonte']}.\n")
+                f.write(f"    Link: {link(d)}\n")
                 f.write(f"    DOI: {d['DOI'] or '-'} | citacoes: {d['Citacoes']} | UT: {d['UT']}\n")
                 if d.get("Justificativa"):
                     f.write(f"    por que ler: {d['Justificativa']}\n")
